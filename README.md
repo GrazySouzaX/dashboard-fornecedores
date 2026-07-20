@@ -1,4 +1,4 @@
-# 📊 Dashboard de Fluxo de Caixa e Inadimplência — Power BI
+    # 📊 Dashboard de Fluxo de Caixa e Inadimplência — Power BI
 
 Painel interativo em Power BI para acompanhamento do **fluxo de caixa** (contas a pagar e a receber) e da **inadimplência** de um grupo com múltiplas empresas, construído a partir de uma base em Excel com quase 200 mil lançamentos financeiros.
 
@@ -108,6 +108,7 @@ Foco em quem está devendo:
 - Criação de medidas em **DAX** para indicadores financeiros
 - Construção de painéis interativos com filtros e busca
 - Tradução de ~195 mil lançamentos em **indicadores de decisão** (caixa, capital de giro e inadimplência)
+
 
 
 
