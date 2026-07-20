@@ -39,5 +39,77 @@ Cada lançamento contém: código do cliente/fornecedor, empresa, número do tí
 As duas tabelas de fatos (contas a pagar e a receber) se relacionam com a tabela de dimensão de clientes/fornecedores pelo campo **`CodCliente`**, permitindo analisar valores por nome, por empresa e por período.
 
 
+    CONTAS_PAGAR ─┐
+                  ├──(CodCliente)──►  CLIENTEFORNECEDOR
+    CONTAS_RECEBER ┘
+
+
+Esse desenho (duas tabelas de fatos + uma dimensão) é a base de um modelo em **esquema estrela**, o padrão recomendado em projetos de BI.
+
+---
+
+## 📈 Páginas do dashboard
+
+### 1. CAIXA
+Visão geral da saúde financeira no período selecionado:
+- **Cartões (KPIs):** Caixa Atual, Capital de Giro, Entrada Diária e Títulos a Pagar
+- **Gráfico combinado (linha + colunas):** evolução de entradas × saídas ao longo do tempo
+- **Tabelas** detalhando os títulos
+- **Filtros (slicers):** por empresa e por período
+
+### 2. INADIMPLENTE
+Foco em quem está devendo:
+- **Cartões (KPIs):** total e composição da inadimplência
+- **Gráfico combinado:** inadimplência ao longo do tempo
+- **Tabela** de títulos em aberto
+- **Busca por cliente** (campo de texto) para localizar rapidamente a situação de um cliente específico
+
+---
+
+## 🧮 Principais métricas (DAX)
+
+| Medida | O que representa |
+|---|---|
+| **Caixa Atual** | Saldo resultante das entradas (recebimentos) menos as saídas (pagamentos) liquidados |
+| **Capital de Giro** | Diferença entre o que há a receber e o que há a pagar |
+| **Entrada Diária** | Média/soma de recebimentos por dia no período |
+| **Títulos a Pagar** | Total de compromissos com fornecedores |
+| **Inadimplência** | Títulos com vencimento passado e ainda em aberto (campo `Baixa` vazio) |
+
+---
+
+## 🛠️ Ferramentas utilizadas
+- **Power BI Desktop** — modelagem, medidas e visualização
+- **Microsoft Excel** — base de dados de origem
+- **DAX** — criação das medidas de negócio
+- **Design** — layout do painel a partir de template no Figma
+
+---
+
+## ▶️ Como abrir
+1. Baixe o arquivo `Fluxo_Caixa.pbix`.
+2. Abra no **Power BI Desktop** (gratuito).
+3. Se necessário, atualize o caminho da fonte de dados apontando para `BaseCaixa.xlsx`.
+
+---
+
+## 🖼️ Prévia
+
+> _Screenshots das páginas do dashboard._
+
+| Página CAIXA | Página INADIMPLENTE |
+|---|---|
+| _(adicionar imagem)_ | _(adicionar imagem)_ |
+
+---
+
+## 💡 Aprendizados
+- Modelagem de dados relacional a partir de planilhas (fatos e dimensão)
+- Criação de medidas em **DAX** para indicadores financeiros
+- Construção de painéis interativos com filtros e busca
+- Tradução de ~195 mil lançamentos em **indicadores de decisão** (caixa, capital de giro e inadimplência)
+
+
+
 
 
